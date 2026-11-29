@@ -41,16 +41,17 @@ HOLDINGS_FILE = Path(__file__).parent / "holdings.xlsx"
 #   "correct": for quiz questions, the right option (saved as a separate *_correct column)
 QUESTIONS = [
     {"id": "experience", "type": "single", "text": "How long have you been investing in mutual funds?",
-     "options": ["Less than 2 years", "2 to 6 years", "More than 6 years"]},
+     "options": ["I don't invest yet", "Less than 2 years", "2 to 6 years", "More than 6 years"]},
     {"id": "quiz_turnover", "type": "single",
      "text": "A mutual fund shows a portfolio turnover of 100% in a year. What does that mean?",
      "options": ["The fund's value doubled in a year", "The fund replaced roughly all its holdings over the year",
                  "100% investment in that year, no cash left", "I'm not sure"],
      "correct": "The fund replaced roughly all its holdings over the year"},
     {"id": "heard_from", "type": "single", "text": "Where did you last hear about a fund you bought?",
-     "options": ["Instagram", "YouTube", "Friend or advisor", "Newspaper", "Others"], "other": "Others"},
+     "options": ["Instagram", "YouTube", "Friend or advisor", "Newspaper", "Others", "I haven't bought a fund yet"],
+     "other": "Others"},
     {"id": "portfolio_similar", "type": "single", "text": "Is the portfolio you built here similar to your real one?",
-     "options": ["Yes", "Partly", "No"]},
+     "options": ["Yes", "Partly", "No", "I don't have a real portfolio"]},
     {"id": "philosophy", "type": "top_bottom", "top": 3, "bottom": 2,
      "text": "Based on your investment philosophy, which factors matter most and least when you pick a fund?",
      "options": ["AMC brand", "CAGR return (1Y/3Y/5Y)", "Expense ratio", "Exit load", "Fund manager", "Fund size",
@@ -655,7 +656,8 @@ def page_start():
     with mid:
         st.markdown("### Invest ₹1,00,000")
         st.write("A short investing exercise for a GIM research study. It takes about 5 minutes. "
-                 "No real money is involved and nothing is bought.")
+                 "No real money is involved and nothing is bought. "
+                 "Invest it the way you would invest your own money.")
         name = st.text_input("Your name", key="in_name", placeholder="First name is fine")
         age = st.selectbox("Your age", AGES, index=None, placeholder="Select your age range", key="in_age")
         city = st.selectbox("Your location", CITIES, index=None, placeholder="Select your city", key="in_city")
